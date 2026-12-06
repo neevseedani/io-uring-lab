@@ -1,0 +1,30 @@
+[package]
+name = "io-uring-lab"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT"
+description = "Echo and tiny HTTP server compared across threads, epoll/kqueue, and io_uring"
+readme = "README.md"
+default-run = "server"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+mio = { version = "1", features = ["net", "os-poll"] }
+libc = "0.2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+io-uring = "0.7"
+
+[[bin]]
+name = "server"
+path = "src/bin/server.rs"
+
+[[bin]]
+name = "loadgen"
+path = "src/bin/loadgen.rs"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
